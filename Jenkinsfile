@@ -29,6 +29,11 @@ pipeline {
                 sh 'docker build -t $IMAGE:$GIT_SHORT .'
             }
         }
+        stage('Security Scan') {
+            steps {
+                sh 'trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress $IMAGE:$GIT_SHORT'
+            }
+        }
         stage('Docker Push') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
