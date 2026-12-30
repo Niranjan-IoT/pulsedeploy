@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pulsedeploy
+  namespace: pulsedeploy
+  labels:
+    app: pulsedeploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pulsedeploy
+  template:
+    metadata:
+      labels:
+        app: pulsedeploy
+    spec:
+      containers:
+        - name: pulsedeploy
+          image: niru5002/pulsedeploy:ccd6c6e
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
