@@ -13,8 +13,16 @@ test('GET /health returns UP status', async () => {
   expect(res.body.status).toBe('UP');
 });
 
+test('GET /health returns 500 when FORCE_UNHEALTHY is true', async () => {
+  process.env.FORCE_UNHEALTHY = 'true';
+  const res = await request(app).get('/health');
+  delete process.env.FORCE_UNHEALTHY;
+  expect(res.statusCode).toBe(500);
+  expect(res.body.status).toBe('DOWN');
+});
+
 test('GET /version returns version number', async () => {
   const res = await request(app).get('/version');
   expect(res.statusCode).toBe(200);
-  expect(res.body.version).toBe('2.0.0');
+  expect(res.body.version).toBe('3.0.0');
 });
