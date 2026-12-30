@@ -11,7 +11,7 @@ res.json({ status: 'UP' });
 });
 
 app.get('/version', (req, res) => {
-res.json({ version: '1.0.0' });
+res.json({ version: '2.0.0' });
 });
 
 if (require.main === module) {
