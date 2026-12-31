@@ -24,5 +24,13 @@ test('GET /health returns 500 when FORCE_UNHEALTHY is true', async () => {
 test('GET /version returns version number', async () => {
   const res = await request(app).get('/version');
   expect(res.statusCode).toBe(200);
-  expect(res.body.version).toBe('3.0.0');
+  expect(res.body.version).toBe('4.0.0');
+});
+
+test('GET /metrics exposes request counters', async () => {
+  await request(app).get('/health');
+  const res = await request(app).get('/metrics');
+  expect(res.statusCode).toBe(200);
+  expect(res.text).toContain('http_requests_total');
+  expect(res.text).toContain('http_request_duration_seconds');
 });
