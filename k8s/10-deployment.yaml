@@ -20,10 +20,14 @@ spec:
     metadata:
       labels:
         app: pulsedeploy
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "3000"
+        prometheus.io/path: "/metrics"
     spec:
       containers:
         - name: pulsedeploy
-          image: niru5002/pulsedeploy:5462bcc
+          image: niru5002/pulsedeploy:3e521c8
           ports:
             - containerPort: 3000
           env:
